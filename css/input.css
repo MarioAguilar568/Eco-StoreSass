@@ -1,0 +1,248 @@
+/* Variables de colores del proyecto en sass usando una paleta de colores */
+body {
+  margin: 0px;
+  padding: 0px;
+  background-color: #e1fce1;
+  font-family: "IBM Plex Sans", sans-serif;
+}
+
+nav {
+  width: auto;
+  /* display:flex;
+  justify-content:space-between; */
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  color: #5e5109;
+  padding: 15px;
+}
+nav p {
+  font-size: 1.5em;
+  padding-left: 30px;
+  font-weight: bolder;
+}
+nav .icons {
+  display: flex;
+  gap: 15px;
+}
+nav .icons button {
+  background: none;
+  border-style: none;
+}
+
+/* Estilos al articulo principal de la pagina */
+article {
+  width: auto;
+  color: #5e5109;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 45px;
+  padding-right: 45px;
+  padding-top: 70px;
+  /* display: flex; 
+  justify-content: space-between; */
+}
+article .impact-section {
+  display: flex;
+  /* flex-direction: column; */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  padding-top: 50px;
+  gap: 20px;
+}
+article h1 {
+  font-size: 2.5em;
+  padding: 0px;
+  margin: 0px;
+}
+article p {
+  font-size: 1.5em;
+}
+article button {
+  background: none;
+  border-style: none;
+}
+article button {
+  width: 14vw;
+  padding: 20px;
+  background-color: #FA9500;
+  border-radius: 30px;
+  font-size: 1em;
+  font-weight: bolder;
+  color: white;
+}
+article button:hover {
+  transform: scale(1.1);
+  cursor: pointer;
+}
+article img {
+  width: 25vw;
+  border-radius: 20px;
+}
+
+section {
+  width: auto;
+  height: auto;
+  padding: 60px;
+  /* hacemos uso de la herencia @extend en Saas para las card */
+}
+section h2 {
+  color: #5e5109;
+  font-size: 2em;
+}
+section .healthcare, section .furniture {
+  padding-bottom: 60px;
+}
+section .healthcare h2, section .furniture h2 {
+  font-weight: 300;
+  padding-bottom: 40px;
+}
+section .healthcare .card-section, section .furniture .card-section {
+  /* display: flex; */
+  width: auto;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+  /* justify-content: center; */
+  flex-wrap: wrap;
+  /* align-items: center; */
+  -moz-column-gap: 80px;
+       column-gap: 80px;
+  row-gap: 80px;
+}
+section .healthcare .card-section .product-card, section .furniture .card-section .product-card {
+  width: 25vw;
+  height: auto;
+  background-color: #02a0b4;
+  color: #5e5109;
+  border: 5px double black;
+  padding: 15px;
+  border-radius: 8px;
+}
+section .healthcare .card-section .product-card .icon, section .furniture .card-section .product-card .icon {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 12px;
+}
+section .healthcare .card-section .product-card .icon svg, section .furniture .card-section .product-card .icon svg {
+  width: 30px;
+  height: 30px;
+}
+section .healthcare .card-section .product-card .product-image, section .furniture .card-section .product-card .product-image {
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+section .healthcare .card-section .product-card .product-image img, section .furniture .card-section .product-card .product-image img {
+  width: 20vw;
+  height: 55vh;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid black;
+}
+section .furniture .card-section .product-card {
+  background-color: #babe7b;
+  color: white;
+}
+
+.about-us {
+  padding-bottom: 40px;
+}
+.about-us h2 {
+  font-weight: bolder;
+  padding-bottom: 30px;
+}
+.about-us .mission-section {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+}
+.about-us .mission-section .earth, .about-us .mission-section .innovation {
+  width: 50vw;
+  display: flex;
+  gap: 40px;
+  color: #EB6424;
+}
+.about-us .mission-section .earth img, .about-us .mission-section .innovation img {
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.about-us .mission-section p {
+  text-align: center;
+  font-size: 1.5em;
+}
+.gallery h2 {
+  font-weight: bolder;
+  padding-bottom: 30px;
+}
+.gallery .gallery-images {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+.gallery .gallery-images img {
+  width: 28vw;
+  height: 50vh;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: 5px 35%;
+     object-position: 5px 35%;
+  border-radius: 16px;
+}
+.gallery .gallery-images img:hover {
+  transform: scale(1.1);
+  cursor: pointer;
+}
+
+.location {
+  color: #EB6424;
+}
+.location h2 {
+  padding-bottom: 40px;
+  padding-top: 40px;
+}
+.location .map {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 50px;
+}
+.location .map img {
+  width: 80vw;
+  border-radius: 8px;
+}
+.location h3, .location p {
+  font-size: 1.5em;
+}
+
+footer {
+  background-color: #FA9500;
+  width: 100%;
+  height: auto;
+  color: white;
+}
+footer .content-footer {
+  padding: 40px;
+}
+footer .social-media {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  padding-bottom: 30px;
+}/*# sourceMappingURL=input.css.map */

@@ -1,0 +1,262 @@
+/* Variables de colores del proyecto en sass usando una paleta de colores */
+$primary-color: #e1fce1;
+$secondary-color: #02a0b4;
+$tertiary-color: #babe7b;
+$quaternion-color:  #FA9500;
+$primary-text-color: #5e5109;
+$paragraph-size: 1.5em;
+//variable de texto para el tipo de letra ibm plex Sans
+$font-stack: 'IBM Plex Sans', sans-serif;
+
+//Crar el mixin para los elementos que usan flex-box
+@mixin flexCenter($direction,$content,$align){
+    display: flex;
+    flex-direction: $direction;
+    justify-content: $content;
+    align-items: $align
+}
+// un mxin para los botones(sin borde)
+@mixin buttonStyle{
+    button{
+        background: none;
+        border-style:none;
+    }
+}
+body {
+    margin:0px;
+    padding:0px;
+    background-color:$primary-color;
+    font-family:$font-stack;
+}
+//sector de tipo vamos hacer uso de nesting en navbar
+nav{
+    width: auto;
+    /* display:flex;
+    justify-content:space-between; */
+    @include flexCenter(row,space-between,center);
+    color: $primary-text-color;
+    padding: 15px;
+    p{
+        font-size:$paragraph-size;
+        padding-left:30px;
+        font-weight: bolder;
+    }
+    .icons{
+        display:flex;
+        gap:15px;
+        @include buttonStyle;
+    }
+
+}
+/* Estilos al articulo principal de la pagina */
+article{
+    width:auto;
+    color: $primary-text-color;
+    @include flexCenter(row,space-between,center);
+    padding-left:45px;
+    padding-right:45px;
+    padding-top: 70px;
+    /* display: flex; 
+    justify-content: space-between; */ 
+    .impact-section{
+        display: flex;
+        /* flex-direction: column; */
+        @include flexCenter(column,space-evenly,flex-start);
+        padding-top:50px;
+        gap: 20px;
+    }
+    h1{
+        font-size:2.5em;
+        padding:0px;
+        margin:0px;
+    }
+    p{
+        font-size:$paragraph-size;
+    }
+    @include buttonStyle;
+    button{
+        width: 14vw;
+        padding: 20px;
+        background-color:$quaternion-color;
+        border-radius:30px;
+        font-size:1em;
+        font-weight:bolder;
+        color:white;
+        &:hover{
+            transform:scale(1.1);
+            cursor:pointer;
+        }
+    }
+
+    img{
+        width: 25vw;
+        border-radius: 20px;
+    }
+    
+}
+
+section{
+    width:auto;
+    height: auto;
+    padding: 60px ; 
+
+    h2{
+        color: $primary-text-color;
+        font-size: 2em;
+    }
+    .healthcare{
+        padding-bottom:60px;
+        h2{
+            font-weight: 300;
+            padding-bottom: 40px;
+        }
+        .card-section{
+            /* display: flex; */
+            width:auto;
+            height:auto;
+            @include flexCenter(row,space-evenly,center);
+            /* justify-content: center; */
+            flex-wrap: wrap;
+            /* align-items: center; */
+            column-gap:80px;
+            row-gap: 80px;
+            .product-card{
+                width:25vw;
+                height: auto;                background-color:$secondary-color;
+                color:$primary-text-color;
+                border: 5px double black;
+                padding:15px;
+                border-radius:8px;
+                .icon{
+                    width:100%;
+                    display:flex;
+                    justify-content: flex-end;
+                    padding-bottom:12px;
+                    svg{
+                        width: 30px;
+                        height: 30px;
+                    }
+                }
+                .product-image{
+                    width: 100%;
+                    height: auto;
+                    display: flex;
+                    justify-content:center;
+                    align-items: center;
+                    img{
+                        width: 20vw;
+                        height:55vh;
+                        object-fit:cover;
+                        border-radius:8px;
+                        border:2px solid black;
+                    }
+
+                }
+                
+            }
+
+        }
+        
+    }
+    /* hacemos uso de la herencia @extend en Saas para las card */
+    .furniture{
+        @extend .healthcare;
+        .card-section{
+            .product-card{
+                background-color: $tertiary-color;
+                color:white;
+            }
+        }
+    }
+}
+
+//sobre nosotros estilizado Sass
+.about-us{
+        padding-bottom:40px;
+    h2{
+        font-weight: bolder;
+        padding-bottom: 30px;
+    }
+    .mission-section{
+        @include flexCenter(row,space-evenly,center);
+        .earth{
+            $text-color: #EB6424;
+            width:50vw;
+            display:flex;
+            gap:40px;
+            color:$text-color;
+            img{
+                object-fit: contain;
+            }
+        }
+        p{
+            text-align:center;
+            font-size: $paragraph-size;
+        }
+    }
+    .innovation{
+        @extend .earth;
+    }
+}
+.gallery{
+    h2{
+        font-weight: bolder;
+        padding-bottom: 30px;
+    }
+    .gallery-images{
+        @include flexCenter(row,space-between,center);
+        img{
+            width: 28vw;
+            height: 50vh;
+            object-fit: cover;
+            object-position: 5px 35%;
+            border-radius:16px;
+            &:hover{
+                transform:scale(1.1);
+                cursor:pointer;
+            }
+        }
+
+    }
+
+}
+.location{
+    $text-color: #EB6424;
+    color: $text-color;
+    h2{
+        padding-bottom:40px;
+        padding-top: 40px;
+    }
+    .map{
+        @include flexCenter(row,center,center);
+        padding-bottom:50px;
+        img{
+            width:80vw;
+            border-radius:8px;
+        }
+    }
+    h3,p{
+        font-size: $paragraph-size;
+    }
+}
+
+
+//selector por tipo
+footer{
+    // creando variable local
+    $background: #FA9500;
+    background-color: $background;
+    width: 100%;
+    height:auto;
+    color:white;
+    .content-footer{
+        padding:40px;
+    }
+    .social-media{
+        @include flexCenter(row,center,center);
+        gap:30px;
+        padding-bottom:30px;
+
+
+    }
+}
